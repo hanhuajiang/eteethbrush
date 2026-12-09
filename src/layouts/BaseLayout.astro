@@ -1,7 +1,16 @@
 ---
 import "../styles/global.css";
-interface Props { title?: string; description?: string }
-const { title = "Eteethbrush — A better rhythm for your smile", description = "Thoughtful electric toothbrush design for a fresher, more confident everyday routine." } = Astro.props;
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Eteethbrush — A better rhythm for your smile",
+  description = "Thoughtful electric toothbrush design for a fresher, more confident everyday routine.",
+} = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 <!doctype html>
 <html lang="en">
@@ -10,8 +19,11 @@ const { title = "Eteethbrush — A better rhythm for your smile", description = 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f6f2" />
     <meta name="description" content={description} />
-    <title>{title}</title>
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
   </head>
-  <body><slot /></body>
+  <body>
+    <slot />
+  </body>
 </html>
