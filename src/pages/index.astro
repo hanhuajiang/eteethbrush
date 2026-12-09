@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const benefits = [
+  { number: "01", title: "A gentler clean", text: "A considered brushing experience designed to make everyday care feel effortless." },
+  { number: "02", title: "A smarter rhythm", text: "Helpful brushing modes make it easier to build a routine and stick with it." },
+  { number: "03", title: "Made for daily life", text: "A minimal, comfortable design that looks at home on your bathroom shelf." },
+];
+const features = [
+  { title: "Thoughtful by design", text: "Comfort-first details, a balanced grip, and a clean silhouette." },
+  { title: "Your routine, simplified", text: "A straightforward experience that keeps the focus on consistent care." },
+  { title: "Ready for tomorrow", text: "A flexible foundation for product details, support, and future features." },
+];
+---
+<BaseLayout>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Eteethbrush home">e<span>.</span>teethbrush</a>
+    <nav aria-label="Main navigation">
+      <a href="#benefits">Why Eteethbrush</a><a href="#features">The details</a>
+      <a class="nav-cta" href="#discover">Discover more <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> EVERYDAY CARE, REIMAGINED</p>
+        <h1>A brighter ritual.<br /><em>A better you.</em></h1>
+        <p class="hero-description">Meet a more thoughtful way to care for your smile. Simple by design, made to feel good every day.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#benefits">Explore the experience <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#features">What makes it different</a>
+        </div>
+        <div class="hero-note"><span class="note-mark">✳</span><span>MAKE SPACE FOR A<br />HEALTHIER LITTLE HABIT.</span></div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Abstract illustration of a modern electric toothbrush">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="sun-disc"></div>
+        <div class="brush-shadow"></div>
+        <div class="toothbrush"><div class="brush-head"><i></i><i></i><i></i><i></i><i></i></div><div class="brush-neck"></div><div class="brush-body"><div class="brush-button"></div><div class="brush-light"></div></div></div>
+        <span class="art-caption">FORM MEETS FUNCTION <b>— 01</b></span>
+      </div>
+    </section>
+    <section class="intro-strip"><p>GOOD HABITS START SMALL.</p><span>✳</span><p>YOUR SMILE GOES A LONG WAY.</p><span>✳</span><p>MAKE EVERY MINUTE COUNT.</p></section>
+    <section class="benefits section-wrap" id="benefits">
+      <div class="section-heading"><p class="eyebrow">THE EVERYDAY DIFFERENCE</p><h2>Small details.<br /><em>Meaningful change.</em></h2><p class="section-lead">A good routine should feel less like a task and more like a moment for yourself.</p></div>
+      <div class="benefit-list">
+        {benefits.map((benefit) => <article class="benefit-card"><span class="card-number">{benefit.number}</span><div><h3>{benefit.title}</h3><p>{benefit.text}</p></div><span class="card-arrow" aria-hidden="true">↗</span></article>)}
+      </div>
+    </section>
+    <section class="feature-band" id="features">
+      <div class="feature-visual"><div class="feature-circle"><span>CARE<br />IN YOUR<br /><em>OWN</em><br />RHYTHM.</span></div><span class="feature-spark">✳</span></div>
+      <div class="feature-copy"><p class="eyebrow">A MORE CONSIDERED ROUTINE</p><h2>Feel good about<br />the little things.</h2><p>Great care is built one day at a time. Eteethbrush brings clarity and calm to your daily routine, with a product experience that puts you first.</p><a class="button button-light" href="#details">Get to know us <span aria-hidden="true">→</span></a></div>
+    </section>
+    <section class="details section-wrap" id="details">
+      <div><p class="eyebrow">DESIGNED AROUND YOU</p><h2>Less fuss.<br /><em>More feel-good.</em></h2></div>
+      <div class="feature-grid">{features.map((feature, index) => <article class="feature-item"><span class="feature-index">0{index + 1} / 03</span><h3>{feature.title}</h3><p>{feature.text}</p></article>)}</div>
+    </section>
+    <section class="closing"><p class="eyebrow">A FRESH START, EVERY DAY</p><h2>Your smile is<br /><em>worth the ritual.</em></h2><a class="button button-dark" href="#benefits">Explore the experience <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="site-footer"><a class="wordmark" href="/">e<span>.</span>teethbrush</a><p>Made for the moments that make you smile.</p><span>© {new Date().getFullYear()} Eteethbrush</span></footer>
+</BaseLayout>
