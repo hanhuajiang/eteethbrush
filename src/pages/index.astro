@@ -1,0 +1,72 @@
+---
+const title = "eteethbrush";
+const description = "A smarter electric toothbrush experience.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7faf9" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">ELECTRIC TOOTHBRUSH</p>
+      <h1>Meet a better brushing routine.</h1>
+      <p class="intro">
+        Welcome to eteethbrush. Your project is ready for its next features.
+      </p>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    color: #18312c;
+    background: #f7faf9;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  }
+
+  main {
+    width: min(100%, 720px);
+    padding: clamp(2rem, 7vw, 5rem);
+    border: 1px solid #dce9e5;
+    border-radius: 28px;
+    background: white;
+    box-shadow: 0 24px 80px rgb(24 49 44 / 8%);
+  }
+
+  .eyebrow {
+    color: #39816e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+
+  h1 {
+    max-width: 12ch;
+    margin: 1.5rem 0 1rem;
+    font-size: clamp(2.5rem, 7vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.06em;
+  }
+
+  .intro {
+    max-width: 42ch;
+    color: #58716a;
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+</style>
